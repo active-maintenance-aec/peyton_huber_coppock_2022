@@ -31,7 +31,10 @@
 - [Maintained rewrite verification](#maintained-rewrite-verification)
 - [R environment](#r-environment)
 
-**Archived at Zenodo:** [doi:10.5281/zenodo.24168415](https://doi.org/10.5281/zenodo.24168415). This DOI always resolves to the latest release of the maintained version.
+**Archived at Zenodo:**
+[doi:10.5281/zenodo.24168415](https://doi.org/10.5281/zenodo.24168415).
+This DOI always resolves to the latest release of the maintained
+version.
 
 *Drafted by Claude Opus 5 under the supervision of Alex Coppock.*
 
@@ -674,11 +677,11 @@ comparison downstream.
 
 | Item       | Value                  |
 |:-----------|:-----------------------|
-| R version  | 4.6.0                  |
+| R version  | 4.6.1                  |
 | Platform   | aarch64-apple-darwin23 |
-| Date run   | 2026-09-27             |
+| Date run   | 2026-12-16             |
 | tidyverse  | 2.0.0                  |
-| estimatr   | 2.0.1                  |
+| estimatr   | 2.0.1.9000             |
 | metafor    | 5.0.1                  |
 | ggthemes   | 5.2.0                  |
 | ggrepel    | 0.9.8                  |
@@ -687,8 +690,8 @@ comparison downstream.
 | RCurl      | 1.98.1.19              |
 | haven      | 2.5.5                  |
 | xtable     | 1.8.8                  |
-| knitr      | 1.51                   |
-| kableExtra | 1.4.0                  |
+| knitr      | 1.52                   |
+| kableExtra | 1.4.1                  |
 | here       | 1.0.2                  |
 
 R version and key package versions at the last run.

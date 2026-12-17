@@ -223,7 +223,7 @@ tibble(
   ) |>
   latex_only(\(k) k |>
     kable_styling(latex_options = c("hold_position", "scale_down"), font_size = 7) |>
-    column_spec(1, width = "6cm"))
+    column_spec(1, width = "5cm"))
 ```
 
 The deposit was updated alongside the corrigendum. Harvard Dataverse version 2.0, released 6 October 2022, replaced `ReadMe.R` and `manuscript.R`, and the replacement `ReadMe.R` says so in a comment. Running the deposited `manuscript.R` reproduces the corrigendum's counts exactly, and so does the maintained rewrite, which computes them in `maintained/text_correspondence_summary.R` and writes them to `output/text_correspondence_summary.csv`. Reproducing the published article's original counts is not possible from the deposit, because the code that produced them is no longer in it.
@@ -303,7 +303,11 @@ float_coverage |>
     caption = "Published floats that print a number or plot an estimate. A float printing no numbers is covered by the count of what it plots; the remaining floats, listed in the float coverage file, carry a stated reason."
   ) |>
   latex_only(\(k) k |>
-    kable_styling(latex_options = c("hold_position", "repeat_header"), font_size = 7))
+    kable_styling(latex_options = c("hold_position", "repeat_header"), font_size = 8) |>
+    column_spec(1, width = "2.6cm") |>
+    column_spec(2:3, width = "1.7cm") |>
+    column_spec(4:5, width = "2.3cm") |>
+    column_spec(6, width = "1.7cm"))
 ```
 
 The `r n_uncovered_floats` floats not in that table are the eight covariate-distribution figures of appendix Section B, whose proportions the rewrite does not compute; the eleven Section C figures, which are screenshots of survey content and state no estimated quantity; Table 1 and Figures 1 and 4, which print no estimates and whose content is covered as prose claims; and the corrigendum's two figures, which reprint the article's.
@@ -440,7 +444,7 @@ pooled |>
   ) |>
   latex_only(\(k) k |>
     kable_styling(latex_options = c("hold_position", "scale_down"), font_size = 7) |>
-    column_spec(1, width = "6cm"))
+    column_spec(1, width = "4.0cm"))
 ```
 
 ```{r fe_re_text, include=FALSE}
