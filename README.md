@@ -679,7 +679,7 @@ comparison downstream.
 |:-----------|:-----------------------|
 | R version  | 4.6.1                  |
 | Platform   | aarch64-apple-darwin23 |
-| Date run   | 2026-12-16             |
+| Date run   | 2026-12-17             |
 | tidyverse  | 2.0.0                  |
 | estimatr   | 2.0.1.9000             |
 | metafor    | 5.0.1                  |

@@ -431,7 +431,7 @@ pooled |>
   mutate(
     across(c(fe_est, fe_se, reml_est, reml_se), \(x) sprintf("%.3f", x)),
     tau2 = sprintf("%.4f", tau2),
-    i2 = sprintf("%.1f%%", i2),
+    i2 = paste0(sprintf("%.1f", i2), if (latex_out) "\\%" else "%"),  # escape = FALSE below
     q_stat = sprintf("%.2f", q_stat),
     q_p = sprintf("%.3f", q_p)
   ) |>
@@ -439,6 +439,9 @@ pooled |>
     booktabs = TRUE,
     col.names = c("Benchmark", "k", "FE est.", "FE SE", "RE est.", "RE SE",
                   "$\\hat{\\tau}^2$", "$I^2$", "$Q$", "$p$"),
+    # Without an explicit format kable() writes a pipe table that kableExtra then
+    # converts to LaTeX, escaping the math in the header and caption on the way.
+    format = if (latex_out) "latex" else "pipe",
     escape = FALSE,
     caption = "Pooled benchmark estimates. FE is inverse-variance fixed-effect pooling, the estimator the article uses; RE is REML. $\\hat{\\tau}^2$ is the REML estimate of between-study variance and $I^2$ the share of total variance attributable to it. $Q$ is Cochran's heterogeneity statistic, which the appendix quotes for the three welfare survey modes."
   ) |>
