@@ -58,6 +58,8 @@ float_coverage <- read_csv(here("ground_truth", "float_coverage.csv"), show_col_
 # there are.
 spine <- read_csv(here("errata_entries.csv"), show_col_types = FALSE)
 n_errata <- nrow(spine)
+errata_ids <- unlist(str_split(spine$claim_ids[!is.na(spine$claim_ids)], ";"))
+n_adverse_named <- sum(gt$claim_id[gt$match_rewrite %in% 0 | gt$holds %in% FALSE] %in% errata_ids)
 
 spelled <- function(n) {
   words <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
@@ -141,7 +143,7 @@ One further failure is worth separating out because it is a fact about a depende
 
 ## Does the maintained rewrite reproduce the paper?
 
-Almost everywhere. The ground truth carries `r n_claims` rows; `r n_rewrite` of the `r n_rewrite + n_rewrite_zero` the rewrite can compute agree with the published value at the page's own precision, and `r n_holds_true` of the `r n_holds_true + n_holds_false` claims about shape, sign or count hold. That includes every count the 2023 corrigendum corrected. The `r n_rewrite_zero + n_holds_false` that do not are among the rows the number-by-number comparison below lists, and `r spelled(n_errata)` of them are corrected in `peyton_huber_coppock_2022_errata.pdf`.
+Almost everywhere. The ground truth carries `r n_claims` rows; `r n_rewrite` of the `r n_rewrite + n_rewrite_zero` the rewrite can compute agree with the published value at the page's own precision, and `r n_holds_true` of the `r n_holds_true + n_holds_false` claims about shape, sign or count hold. That includes every count the 2023 corrigendum corrected. The `r n_rewrite_zero + n_holds_false` that do not are among the rows the number-by-number comparison below lists, and the `r spelled(n_errata)` entries of `peyton_huber_coppock_2022_errata.pdf` name `r n_adverse_named` of those rows.
 
 Two things are worth stating. First, the deposited archive is **not** the version that produced the erroneous counts in the published article. Harvard Dataverse version 2.0, released 6 October 2022, replaced `manuscript.R` with the corrected code, and running it reproduces the corrigendum's numbers exactly. Second, `lemon` and `ggforce` are both current CRAN packages, so nothing in this archive depends on an abandoned graphics package.
 

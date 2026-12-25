@@ -71,6 +71,17 @@ week_9 <- ycls_dat |> filter(str_detect(week, "Week 9"), !is.na(peyton_pass_acq)
 # all 38 less the respondents in our own.
 respondents_all_surveys <- meta_dat |> distinct(time, n) |> summarise(sum(n)) |> pull()
 
+# The respondent-weighted ratio of the two series Figure 4 plots for the thirteen
+# replication surveys, one of the other bases on which the overlap share could be read.
+figure_4_shares <- meta_dat |>
+  filter(n %in% by_survey$n) |>
+  summarise(
+    webapp = weighted.mean(est[name == "Respondents from web applications"],
+                           n[name == "Respondents from web applications"]),
+    mobile = weighted.mean(est[name == "Respondents from mobile phones"],
+                           n[name == "Respondents from mobile phones"])
+  )
+
 device_metadata <- tibble(
   quantity = c(
     "respondents",
@@ -85,6 +96,11 @@ device_metadata <- tibble(
     "mobile_share_max",
     "mobile_share_among_webapp",
     "webapp_share_among_mobile",
+    "mobile_respondents",
+    "webapp_respondents",
+    "webapp_mobile_respondents",
+    "webapp_share_among_mobile_mean_of_surveys",
+    "webapp_share_among_mobile_figure_4",
     "duration_median_minutes",
     "duration_mean_browser",
     "duration_mean_webapp",
@@ -111,6 +127,15 @@ device_metadata <- tibble(
     max(by_survey$mobile_share),
     mean(webapp$admin_nonmobile == 0),
     mean(mobile$admin_browser == 0),
+    nrow(mobile),
+    nrow(webapp),
+    sum(mobile$admin_browser == 0),
+    mobile |>
+      group_by(week) |>
+      summarise(share = mean(admin_browser == 0)) |>
+      summarise(mean(share)) |>
+      pull(),
+    figure_4_shares$webapp / figure_4_shares$mobile,
     median(ycls_dat$admin_duration_minutes),
     mean(ycls_dat$admin_duration_minutes[ycls_dat$admin_browser == 1]),
     mean(ycls_dat$admin_duration_minutes[ycls_dat$admin_browser == 0]),

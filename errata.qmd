@@ -149,6 +149,8 @@ cv8 <- conventional_9070
 cv11 <- sprintf('%.2f', kn_se)
 cv12_row <- table_2 |> filter(level == "Easy", column == "Web-App")
 cv12 <- two(cv12_row$estimate)
+cv17 <- pp(100 * dev_value('webapp_share_among_mobile'))
+count <- function(name) format(dev_value(name), big.mark = ",")
 
 entries <- tribble(
   ~entry, ~class, ~source, ~form, ~title, ~location, ~published, ~corrected, ~note, ~claim_ids, ~corrected_values,
@@ -420,6 +422,38 @@ entries <- tribble(
     "types \"(Trump & White, 2018)\", so the substitution was made after acceptance.",
     "Neither the reproduction nor an audit of the reference list could have found it: the",
     "table prints no estimate, and the reference it mis-cites is itself correct."),
+  "",
+  NA_character_,
+
+  17, "quantity", "pipeline", "full",
+  "the share of mobile respondents who arrived from web applications",
+  "p. 388",
+  "Pooling across the 13 surveys used for our replication studies, [[97%]] of participants from web applications were also on mobile devices and [[72%]] on mobile devices arrived from web applications.",
+  str_glue(
+    "Pooling across the 13 surveys used for our replication studies, ",
+    "[[{pp(100 * dev_value('mobile_share_among_webapp'))}%]] of participants from web ",
+    "applications were also on mobile devices and [[{cv17}%]] on mobile devices arrived ",
+    "from web applications."),
+  str_glue(
+    "Of the {count('mobile_respondents')} respondents on mobile devices in the 13 surveys, ",
+    "{count('webapp_mobile_respondents')} arrived from a web application. The same ",
+    "{count('webapp_mobile_respondents')} are {pp(100 * dev_value('mobile_share_among_webapp'))}% ",
+    "of the {count('webapp_respondents')} web application respondents, the sentence's first ",
+    "figure, which holds as published. Why the second was printed as 72% is not ",
+    "established. Averaging the 13 survey-level shares gives ",
+    "{pp(100 * dev_value('webapp_share_among_mobile_mean_of_surveys'))}%, dividing the two ",
+    "pooled series plotted in Figure 4 gives ",
+    "{pp(100 * dev_value('webapp_share_among_mobile_figure_4'))}%, and the deposit carries ",
+    "no survey weights."),
+  "device_overlap_webapp_given_mobile",
+  cv17,
+
+  18, "wording", "reading", "brief",
+  "a doubled word",
+  "app. p. 25, Section A.10",
+  "We therefore conclude that [[that]] the replication was successful.",
+  "We therefore conclude that the replication was successful.",
+  "",
   "",
   NA_character_
 ) |>
