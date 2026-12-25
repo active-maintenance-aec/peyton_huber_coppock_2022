@@ -156,12 +156,12 @@ is not broken; the package moved.
 
 ## Does the maintained rewrite reproduce the paper?
 
-Almost everywhere. The ground truth carries 426 rows; 329 of the 358 the
+Almost everywhere. The ground truth carries 426 rows; 329 of the 359 the
 rewrite can compute agree with the published value at the page’s own
 precision, and 53 of the 59 claims about shape, sign or count hold. That
-includes every count the 2023 corrigendum corrected. The 35 that do not
+includes every count the 2023 corrigendum corrected. The 36 that do not
 are among the rows the number-by-number comparison below lists, and the
-eighteen entries of `peyton_huber_coppock_2022_errata.pdf` name 19 of
+nineteen entries of `peyton_huber_coppock_2022_errata.pdf` name 20 of
 those rows.
 
 Two things are worth stating. First, the deposited archive is **not**
@@ -257,7 +257,7 @@ code that produced them is no longer in it.
 
 ## Everything else the reanalysis found
 
-Eighteen further corrections are set out in
+Nineteen further corrections are set out in
 `peyton_huber_coppock_2022_errata.pdf` at the root of this repository,
 each quoting the published sentence and the corrected one, with every
 corrected value computed at render time from `maintained/output/`. None
@@ -294,13 +294,18 @@ two-sided, and the deposited code computes two-sided p-values
 everywhere. The estimates and standard errors in those sentences are
 unaffected.
 
-The annual device shares on page 10 reproduce for 2018 and 2020 and not
-for 2019. Averaging the per-survey shares in the deposited
-`phc_meta_trends.rds` over the surveys fielded in each year returns 13
-per cent and 33 per cent for 2018 and 41 per cent and 56 per cent for
-2020, exactly as printed, and 34 per cent and 58 per cent for 2019,
-against a printed 33 and 56. The 56 the sentence gives for 2019 is the
-same figure it gives for 2020 in the preceding clause.
+The annual device shares on page 10 do not reproduce for 2019. Averaging
+the per-survey shares in the deposited `phc_meta_trends.rds` over the
+surveys fielded in each year returns 13 per cent and 33 per cent for
+2018, as printed, and 34 per cent and 58 per cent for 2019, against a
+printed 33 and 56. The 56 the sentence gives for 2019 is the same figure
+it gives for 2020 in the preceding clause. The 2020 figures are a
+different case. The same average returns the printed 41 per cent and 56
+per cent, but the web application shares that file carries for the
+thirteen replication surveys follow an earlier coding of the user agent
+than the deposited replication data do, and with the deposit’s shares in
+their place the web application figure is 42 per cent. Entry 19 of the
+errata corrects it, and entry 17 describes the coding.
 
 ------------------------------------------------------------------------
 
@@ -364,9 +369,10 @@ that disagree are printed here.
 | Results (p. 6) | results_correspondence_nonconjoint | 49 | 48.3 | paper_internal |
 | Figure 2 note (p. 7) | figure_2_sig_count | 13 | 14 | paper_internal |
 | Figure 3 note (p. 8) | figure_3_sig_count | 7 | 12 | paper_internal |
+| Inattention (p. 10) | device_2020_webapp | 41 | 41.68 | paper_internal |
 | Inattention (p. 10) | device_2019_webapp | 33 | 33.82 | paper_internal |
 | Inattention (p. 10) | device_2019_mobile | 56 | 57.62 | paper_internal |
-| Inattention (p. 10) | device_overlap_webapp_given_mobile | 72 | 74.51 | unresolved |
+| Inattention (p. 10) | device_overlap_webapp_given_mobile | 72 | 74.51 | paper_internal |
 | Inattention (p. 10) | device_duration_browser | 21.5 | 21 | paper_internal |
 | Inattention (p. 11) | inattention_inattentive_share | 26 | 27 | paper_internal |
 | Online Appendix A.1 (p. 1) | a1_replication_estimate | 25.5 | 25.39 | paper_internal |
@@ -411,7 +417,7 @@ that disagree are printed here.
 | Appendix Table 2 | appendix_table_2_90_45_prefer_nuclear_use_abp_ratio | 0.25 | 0.2459 | archive |
 
 Every row of the ground truth that does not agree with the published
-page: 52 of 426.
+page: 53 of 426.
 
 ## Float coverage
 
@@ -653,9 +659,9 @@ asterisk marks a difference significant at p \< 0.05.
 
 # Maintained rewrite verification
 
-329 of the 358 claims the rewrite can compute match the published value
+329 of the 359 claims the rewrite can compute match the published value
 at the page’s own precision, and 53 of the 59 claims about shape, sign
-or count hold. The 9 rows carrying no verdict are `approximate` hedges,
+or count hold. The 8 rows carrying no verdict are `approximate` hedges,
 which have no comparison by design, and the descriptive rows are counted
 separately above.
 

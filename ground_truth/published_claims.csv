@@ -99,7 +99,7 @@ device_mobile_min,Inattention (p. 10),pipeline,0.31,2,NA,==,TRUE,the proportion 
 device_mobile_max,Inattention (p. 10),pipeline,0.73,2,NA,==,TRUE,the proportion of participants coming from mobiles ranged from 0.31 to 0.73
 device_additional_sample,Inattention (p. 10),pipeline,63245,0,NA,==,TRUE,"Based on an additional sample of 63,245 respondents obtained from Lucid surveys"
 device_additional_sample_period,Inattention (p. 10),descriptive,NA,0,NA,==,TRUE,"an additional sample of 63,245 respondents obtained from Lucid surveys fielded prior to March 2020"
-device_2020_webapp,Inattention (p. 10),pipeline,41,0,percent,approx,TRUE,"In the 2020 surveys, approximately 41% of respondents came from web applications"
+device_2020_webapp,Inattention (p. 10),pipeline,41,0,percent,==,TRUE,"In the 2020 surveys, approximately 41% of respondents came from web applications"
 device_2020_mobile,Inattention (p. 10),pipeline,56,0,percent,==,TRUE,In the 2020 surveys ... (56% from mobiles)
 device_2019_webapp,Inattention (p. 10),pipeline,33,0,percent,==,TRUE,an increase from 33% ... in 2019
 device_2019_mobile,Inattention (p. 10),pipeline,56,0,percent,==,TRUE,an increase from 33% (56% from mobiles) in 2019

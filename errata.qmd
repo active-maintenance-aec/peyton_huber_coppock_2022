@@ -29,6 +29,7 @@ appendix_estimates <- out("appendix_study_estimates.csv")
 appendix_cells <- out("appendix_table_cells.csv")
 correspondence <- out("text_correspondence_summary.csv")
 device <- out("text_device_metadata.csv")
+device_by_year <- out("text_device_by_year.csv")
 
 corr <- function(name) correspondence$value[correspondence$quantity == name]
 dev_value <- function(name) device$value[device$quantity == name]
@@ -151,6 +152,15 @@ cv12_row <- table_2 |> filter(level == "Easy", column == "Web-App")
 cv12 <- two(cv12_row$estimate)
 cv17 <- pp(100 * dev_value('webapp_share_among_mobile'))
 count <- function(name) format(dev_value(name), big.mark = ",")
+# The one number in this file that is typed rather than computed: the respondents whose
+# user agent names the InboxDollars app, counted in the authors' project files. The deposit
+# carries no user agent strings, so the pipeline cannot reach it.
+inboxdollars_respondents <- 236
+webapp_mobile_earlier <- dev_value('webapp_mobile_respondents') - inboxdollars_respondents
+cv19 <- pct(100 * dev_value('webapp_share_2020_deposit_coding'))
+stopifnot(dev_value('figure_4_mobile_points_differing') == 0)
+webapp_2020 <- device_by_year |>
+  filter(panel == "Respondents from web applications", year == 2020)
 
 entries <- tribble(
   ~entry, ~class, ~source, ~form, ~title, ~location, ~published, ~corrected, ~note, ~claim_ids, ~corrected_values,
@@ -439,12 +449,17 @@ entries <- tribble(
     "{count('webapp_mobile_respondents')} arrived from a web application. The same ",
     "{count('webapp_mobile_respondents')} are {pp(100 * dev_value('mobile_share_among_webapp'))}% ",
     "of the {count('webapp_respondents')} web application respondents, the sentence's first ",
-    "figure, which holds as published. Why the second was printed as 72% is not ",
-    "established. Averaging the 13 survey-level shares gives ",
-    "{pp(100 * dev_value('webapp_share_among_mobile_mean_of_surveys'))}%, dividing the two ",
-    "pooled series plotted in Figure 4 gives ",
-    "{pp(100 * dev_value('webapp_share_among_mobile_figure_4'))}%, and the deposit carries ",
-    "no survey weights."),
+    "figure, which holds as published. The published 72% follows an earlier coding of the ",
+    "user agent. The authors' October 2020 script, `programs/ycls_parser.R`, set apart ",
+    "{inboxdollars_respondents} respondents who arrived through the InboxDollars app and ",
+    "left them out of web applications, where the coding behind the deposit's ",
+    "`admin_browser` counts them. Without them the count is ",
+    "{format(webapp_mobile_earlier, big.mark = ',')} of {count('mobile_respondents')}, which ",
+    "is {pp(100 * webapp_mobile_earlier / dev_value('mobile_respondents'))}%, and the same ",
+    "exclusion reproduces the authors' table of weekly web application shares, dated 20 ",
+    "October 2020, in 13 of 13 surveys. The deposit carries no user agent strings, so the ",
+    "{inboxdollars_respondents} is taken from the authors' project files rather than ",
+    "computed here."),
   "device_overlap_webapp_given_mobile",
   cv17,
 
@@ -455,7 +470,31 @@ entries <- tribble(
   "We therefore conclude that the replication was successful.",
   "",
   "",
-  NA_character_
+  NA_character_,
+
+  19, "quantity", "pipeline", "full",
+  "the 2020 web application share, and the points in Figure 4 it averages",
+  "p. 388",
+  "In the 2020 surveys, approximately [[41%]] of respondents came from web applications (56% from mobiles), an increase from 33% (56% from mobiles) in 2019 and just 13% (33% from mobiles) in 2018.",
+  str_glue(
+    "In the 2020 surveys, approximately [[{cv19}%]] of respondents came from web ",
+    "applications (56% from mobiles), an increase from 33% (56% from mobiles) in 2019 and ",
+    "just 13% (33% from mobiles) in 2018."),
+  str_glue(
+    "The published figure is the mean of the web application shares Figure 4 plots for the ",
+    "{as_word(webapp_2020$surveys)} surveys fielded in 2020, which is ",
+    "{pp(100 * webapp_2020$mean_share)}%. Thirteen of those points are the replication ",
+    "surveys, and they follow the earlier coding entry 17 describes: ",
+    "{as_word(dev_value('figure_4_webapp_points_differing'))} of the thirteen differ at two ",
+    "decimal places from the shares the deposited data give, each of them lower, by as much ",
+    "as {pp(100 * dev_value('figure_4_webapp_largest_shortfall'))} percentage points. With ",
+    "the deposit's shares in their place the mean is ",
+    "{pp(100 * dev_value('webapp_share_2020_deposit_coding'))}%. Figure 4 itself is ",
+    "reproduced as published, and `text_device_all_surveys.csv` in the maintained output ",
+    "sets each plotted share beside the deposit's. The mobile series in the same figure ",
+    "agrees with the deposit at all thirteen surveys."),
+  "device_2020_webapp",
+  cv19
 ) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values),
                 as.character))

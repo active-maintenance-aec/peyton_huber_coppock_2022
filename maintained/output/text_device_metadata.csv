@@ -16,6 +16,10 @@ webapp_respondents,7488
 webapp_mobile_respondents,7268
 webapp_share_among_mobile_mean_of_surveys,0.735718005381935
 webapp_share_among_mobile_figure_4,0.7436843179843168
+webapp_share_2020_deposit_coding,0.41675616050804654
+figure_4_webapp_points_differing,11
+figure_4_webapp_largest_shortfall,0.028812131423757326
+figure_4_mobile_points_differing,0
 duration_median_minutes,12.883333333333333
 duration_mean_browser,20.999177337565214
 duration_mean_webapp,13.835897435897436

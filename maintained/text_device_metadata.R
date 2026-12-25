@@ -8,8 +8,8 @@
 # Description: The device and duration quantities the manuscript states in prose on
 #   page 10 and in the Figure 5 note: the per-survey range of web-application and
 #   mobile shares, the overlap between the two classifications, mean and median survey
-#   durations, the annual shares behind Figure 4, and the two attention-check pass
-#   rates. The deposited manuscript.R computes the durations and the pass rates and
+#   durations, the annual shares behind Figure 4, the web application shares Figure 4
+#   plots set beside the deposit's own, and the two attention-check pass rates. The deposited manuscript.R computes the durations and the pass rates and
 #   prints them to the console without saving them; the rest it does not compute at
 #   all, so nothing in the deposit's output could be compared against these sentences.
 
@@ -48,12 +48,24 @@ write_csv(by_year, file.path(out_dir, "text_device_by_year.csv"))
 # Thirteen of the 38 are the replication surveys reported here; the rest are the
 # additional sample the manuscript describes. A survey is one of ours when its
 # respondent count matches one of the thirteen.
+#
+# The web application series Figure 4 plots for the thirteen was built under an earlier
+# coding of the user agent than the one behind admin_browser (errata entries 17 and 19),
+# so each plotted share is set beside the deposit's own. Two of the thirteen have the
+# same respondent count, so the two sets are paired in field order, and the counts are
+# checked to agree survey by survey.
 all_surveys <- meta_dat |>
-  distinct(time, n) |>
-  mutate(replication_survey = n %in% by_survey$n) |>
-  arrange(time)
+  filter(name == "Respondents from web applications") |>
+  transmute(time, n, replication_survey = n %in% by_survey$n, webapp_share_plotted = est) |>
+  arrange(time) |>
+  mutate(webapp_share_deposit = replace(rep(NA_real_, n()), replication_survey,
+                                        by_survey$webapp_share))
 
-stopifnot(sum(all_surveys$replication_survey) == nrow(by_survey))
+stopifnot(
+  nrow(all_surveys) == nrow(distinct(meta_dat, time, n)),
+  sum(all_surveys$replication_survey) == nrow(by_survey),
+  all(all_surveys$n[all_surveys$replication_survey] == by_survey$n)
+)
 
 write_csv(all_surveys, file.path(out_dir, "text_device_all_surveys.csv"))
 
@@ -82,6 +94,17 @@ figure_4_shares <- meta_dat |>
                            n[name == "Respondents from mobile phones"])
   )
 
+# Figure 4's points for the thirteen replication surveys against the deposit's shares,
+# and the 2020 mean retaken with the deposit's share standing in for each plotted one.
+webapp_plotted <- all_surveys |> filter(replication_survey)
+webapp_2020 <- all_surveys |> filter(year(time) == 2020)
+
+mobile_plotted <- meta_dat |>
+  filter(name == "Respondents from mobile phones", n %in% by_survey$n) |>
+  arrange(time)
+
+stopifnot(all(mobile_plotted$n == by_survey$n))
+
 device_metadata <- tibble(
   quantity = c(
     "respondents",
@@ -101,6 +124,10 @@ device_metadata <- tibble(
     "webapp_mobile_respondents",
     "webapp_share_among_mobile_mean_of_surveys",
     "webapp_share_among_mobile_figure_4",
+    "webapp_share_2020_deposit_coding",
+    "figure_4_webapp_points_differing",
+    "figure_4_webapp_largest_shortfall",
+    "figure_4_mobile_points_differing",
     "duration_median_minutes",
     "duration_mean_browser",
     "duration_mean_webapp",
@@ -136,6 +163,10 @@ device_metadata <- tibble(
       summarise(mean(share)) |>
       pull(),
     figure_4_shares$webapp / figure_4_shares$mobile,
+    mean(coalesce(webapp_2020$webapp_share_deposit, webapp_2020$webapp_share_plotted)),
+    sum(round(webapp_plotted$webapp_share_deposit, 2) != webapp_plotted$webapp_share_plotted),
+    max(webapp_plotted$webapp_share_deposit - webapp_plotted$webapp_share_plotted),
+    sum(round(by_survey$mobile_share, 2) != mobile_plotted$est),
     median(ycls_dat$admin_duration_minutes),
     mean(ycls_dat$admin_duration_minutes[ycls_dat$admin_browser == 1]),
     mean(ycls_dat$admin_duration_minutes[ycls_dat$admin_browser == 0]),

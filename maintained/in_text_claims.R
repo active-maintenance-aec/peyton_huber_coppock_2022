@@ -386,8 +386,14 @@ emit_holds("device_figure_4_reference", exists_float("figure_4"),
 year_share <- function(panel_name, yr) {
   by_year$mean_share[by_year$panel == panel_name & by_year$year == yr]
 }
-emit("device_2020_webapp", 100 * year_share("Respondents from web applications", 2020),
-     "Mean web-application share over the 2020 UserAgent surveys")
+# Figure 4's thirteen replication-survey points follow an earlier coding of the user agent
+# (errata entries 17 and 19), so the 2020 mean takes those thirteen from the replication
+# data and the other 2020 surveys as plotted.
+surveys_2020 <- all_surveys |> filter(year(time) == 2020)
+emit("device_2020_webapp",
+     100 * (sum(surveys_2020$webapp_share_plotted[!surveys_2020$replication_survey]) +
+              sum(by_survey$webapp_share)) / nrow(surveys_2020),
+     "Mean web-application share over the 2020 UserAgent surveys, the replication surveys at the deposit's coding")
 emit("device_2020_mobile", 100 * year_share("Respondents from mobile phones", 2020),
      "Mean mobile share over the 2020 UserAgent surveys")
 emit("device_2019_webapp", 100 * year_share("Respondents from web applications", 2019),
